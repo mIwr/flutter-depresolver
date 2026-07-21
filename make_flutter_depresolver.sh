@@ -100,6 +100,7 @@ get_flutter_release_info() {
   echo "[INFO] Flutter version - $FLUTTER_ARCHIVE_RELEASE_VER"
   echo "[INFO] Flutter release commit hash - $FLUTTER_ARCHIVE_RELEASE_REF"
   echo "[INFO] Dart SDK version - $DART_SDK_LINKED_VER"
+  echo "[INFO] Target OS version for Dart SDK - $os_type"
 }
 
 # Download Flutter SDK sources from Github by its Commit ID
@@ -121,6 +122,7 @@ download_flutter_source() {
     echo "[INFO] Save file path: $output_path"
 
     local url="https://github.com/flutter/flutter/archive/${commit_id}.zip"
+    echo "[INFO] Flutter snapshot download URL - $url"
     local download_success=1
 
     # Check for curl or wget and download
@@ -308,9 +310,11 @@ EOF
         return 3
     fi
 	
-    echo "[INFO] Generating engine-dart-sdk.stamp and flutter_sdk.stamp"
+    echo "[INFO] Generating metadata stamps"
     echo "$dart_sdk_ref" > "$flutter_sdk_dir/bin/cache/engine-dart-sdk.stamp"
+    echo "$dart_sdk_ref" > "$flutter_sdk_dir/bin/cache/engine.stamp"
     echo "$dart_sdk_ref" > "$flutter_sdk_dir/bin/cache/flutter_sdk.stamp"
+    echo ":" > "$flutter_sdk_dir/bin/cache/flutter_tools.stamp"
 	
     shared_script="$flutter_sdk_dir/bin/internal/shared.bat"
     if [ -f "$shared_script" ]; then
@@ -379,7 +383,7 @@ download_dart_sdk() {
     echo "[INFO] Target archive path: $output_path"
 
     local url="https://storage.googleapis.com/dart-archive/channels/stable/release/${dart_version}/sdk/dartsdk-${target_os}-${target_arch}-release.zip"
-
+    echo "[INFO] Dart SDK download URL - $url"
     local download_success=1
 
     # Check for curl or wget and download

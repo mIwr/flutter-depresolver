@@ -1,2 +1,13 @@
 .idea/
 .vscode/
+7za.exe
+7-zip.chm
+license.txt
+readme.txt
+*.tar.gz
+*.tar
+*.zip
+**/*.tar.gz
+**/*.tar
+**/*.zip
+flutter-depresolver/
